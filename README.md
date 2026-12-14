@@ -20,6 +20,14 @@ hermes plugins install starknet-innovation/hermes-plugins#venice-tool-images --r
 
 `COMMIT_SHA` is a full 40 character commit of this repository. Without `--ref` Hermes installs the tip of `main`. Remove one with `hermes plugins remove NAME`.
 
+Each plugin carries a self check that needs no network and no model. Run it on the interpreter Hermes runs on, after installing:
+
+```sh
+python ~/.hermes/plugins/venice-sealed-reasoning/check.py --source /path/to/hermes-agent
+```
+
+It loads the plugins the way Hermes does, sends a synthetic request through Hermes's own middleware and exits 0 when the plugin did its work. `--source` is only needed when Hermes's modules are not already importable.
+
 Hermes loads plugins when its process starts. A gateway that is already running needs a restart to pick up a plugin that was installed or changed.
 
 ## venice-sealed-reasoning
