@@ -33,7 +33,7 @@ It loads the plugins the way Hermes does, sends synthetic requests through Herme
 hermes plugins update --yes
 ```
 
-That pulls the tip of `main`, which is always the version to run. Hermes loads plugins when its process starts: a gateway that is already running needs a restart to pick up a plugin that was installed or changed.
+That pulls the tip of `main`, which is always the version to run. Install and update were checked on Hermes v0.23.1. Keep the plugin at the root of its repository: `hermes plugins update --yes` skips a plugin that was installed from a folder of a repository. Hermes loads plugins when its process starts: a gateway that is already running needs a restart to pick up a plugin that was installed or changed.
 
 ## Venice sealed reasoning
 
