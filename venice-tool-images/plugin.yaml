@@ -1,6 +1,0 @@
-name: venice-tool-images
-version: "1.0.0"
-description: Move tool result images into a user message on requests to Venice, which silently drops images inside tool messages.
-author: Starknet Foundation
-requires_hermes: ">=0.23.1"
-kind: standalone

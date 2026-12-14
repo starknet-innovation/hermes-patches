@@ -8,7 +8,7 @@ import unittest
 
 # Importing the plugin file must not leave __pycache__ beside it.
 sys.dont_write_bytecode = True
-PLUGIN = Path(__file__).resolve().parents[1] / 'venice-sealed-reasoning/__init__.py'
+PLUGIN = Path(__file__).resolve().parents[1] / 'venice_sealed_reasoning.py'
 spec = importlib.util.spec_from_file_location('venice_sealed_reasoning', PLUGIN)
 plugin = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(plugin)

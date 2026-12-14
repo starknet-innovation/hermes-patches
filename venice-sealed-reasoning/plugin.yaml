@@ -1,6 +1,0 @@
-name: venice-sealed-reasoning
-version: "1.0.0"
-description: Replay a Venice model's sealed reasoning block byte for byte, which Hermes's secret redaction otherwise masks before the next request.
-author: Starknet Foundation
-requires_hermes: ">=0.23.1"
-kind: standalone

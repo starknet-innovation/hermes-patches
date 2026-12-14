@@ -8,7 +8,7 @@ import unittest
 
 # Importing the plugin file must not leave __pycache__ beside it.
 sys.dont_write_bytecode = True
-PLUGIN = Path(__file__).resolve().parents[1] / 'venice-tool-images/__init__.py'
+PLUGIN = Path(__file__).resolve().parents[1] / 'venice_tool_images.py'
 spec = importlib.util.spec_from_file_location('venice_tool_images', PLUGIN)
 plugin = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(plugin)
