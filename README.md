@@ -28,6 +28,18 @@ python ~/.hermes/plugins/venice-sealed-reasoning/check.py --source /path/to/herm
 
 It loads the plugins the way Hermes does, sends a synthetic request through Hermes's own middleware and exits 0 when the plugin did its work. `--source` is only needed when Hermes's modules are not already importable.
 
+## Update
+
+A plugin installed with `--ref` is pinned: `hermes plugins update` leaves it alone on purpose. To move it, install the newer release's commit over it:
+
+```sh
+gh api repos/starknet-innovation/hermes-plugins/releases --jq '.[] | "\(.tag_name) \(.published_at)"'
+git ls-remote https://github.com/starknet-innovation/hermes-plugins "refs/tags/TAG" "refs/tags/TAG^{}" | tail -n 1
+hermes plugins install starknet-innovation/hermes-plugins#venice-sealed-reasoning --ref COMMIT_SHA --force --enable
+```
+
+Then run the plugin's self check. To go back, install the previous commit the same way.
+
 Hermes loads plugins when its process starts. A gateway that is already running needs a restart to pick up a plugin that was installed or changed.
 
 ## venice-sealed-reasoning
