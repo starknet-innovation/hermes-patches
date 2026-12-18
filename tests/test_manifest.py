@@ -24,7 +24,7 @@ class ManifestTest(unittest.TestCase):
         self.assertEqual(seen, KEYS)
 
     def test_name_is_the_folder_hermes_installs_into(self):
-        self.assertIn('name: hermes-patches\n', MANIFEST.read_text())
+        self.assertIn('name: hermes-venice-fixes\n', MANIFEST.read_text())
 
 
 if __name__ == '__main__':

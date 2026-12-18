@@ -1,6 +1,6 @@
-# Hermes patches
+# Hermes Venice fixes
 
-One plugin for [Hermes Agent](https://github.com/NousResearch/hermes-agent), `hermes-patches`: every workaround we carry for a problem between Hermes and a provider. Each fix is its own module, named after its provider and written so it can be removed once the problem is fixed upstream. They are patches in effect only: Hermes's code is untouched. The fixes use its documented plugin middleware and change only the request going out, never saved history.
+One plugin for [Hermes Agent](https://github.com/NousResearch/hermes-agent), `hermes-venice-fixes`: every workaround we carry for a problem between Hermes and [Venice](https://venice.ai). Each fix is its own module, written so it can be removed once the problem is fixed upstream. They are patches in effect only: Hermes's code is untouched. The fixes use its documented plugin middleware and change only the request going out, never saved history.
 
 | Fix | Module | What it fixes | Remove when |
 |---|---|---|---|
@@ -14,15 +14,15 @@ Both are for [Venice](https://venice.ai): they act only on Chat Completions requ
 The repository is the plugin, so Hermes installs it from the repository itself:
 
 ```sh
-hermes plugins install starknet-innovation/hermes-patches --enable
+hermes plugins install starknet-innovation/hermes-venice-fixes --enable
 ```
 
-Remove it with `hermes plugins remove hermes-patches`.
+Remove it with `hermes plugins remove hermes-venice-fixes`.
 
 The plugin carries a self check that needs no network and no model. Run it on the interpreter Hermes runs on, after installing:
 
 ```sh
-python ~/.hermes/plugins/hermes-patches/check.py --source /path/to/hermes-agent
+python ~/.hermes/plugins/hermes-venice-fixes/check.py --source /path/to/hermes-agent
 ```
 
 It loads the plugins the way Hermes does, sends synthetic requests through Hermes's own middleware and exits 0 when both fixes did their work. `--source` is only needed when Hermes's modules are not already importable.

@@ -1,4 +1,4 @@
-"""Self check of an installed hermes-patches, with no network or model call.
+"""Self check of an installed hermes-venice-fixes, with no network or model call.
 
 Run it on the interpreter Hermes runs on, inside the install to check:
 

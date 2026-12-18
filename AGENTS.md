@@ -1,6 +1,6 @@
 # Working in this repository
 
-One plugin for Hermes Agent, `hermes-patches`, at the root of the repository: Hermes installs it with `hermes plugins install OWNER/REPO` and updates it with `hermes plugins update --yes`. The [README](README.md) describes each fix.
+One plugin for Hermes Agent, `hermes-venice-fixes`, at the root of the repository: Hermes installs it with `hermes plugins install OWNER/REPO` and updates it with `hermes plugins update --yes`. The [README](README.md) describes each fix.
 
 - This repository is public. Nothing private is tracked: no agent, person, account, channel or machine names, no identifiers, no credentials, no captured provider output. Test fixtures are synthetic.
 - The plugin stays at the root. Hermes updates only a plugin that is a whole repository; one installed from a folder of a repository is skipped by `hermes plugins update --yes`.

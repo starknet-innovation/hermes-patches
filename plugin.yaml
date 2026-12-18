@@ -1,5 +1,5 @@
-name: hermes-patches
-version: "2.0.0"
+name: hermes-venice-fixes
+version: "3.0.0"
 description: "Workarounds for Hermes, removed as upstream fixes each problem. For Venice, it replays a model's sealed reasoning byte for byte and moves tool result images to a user message."
 author: Starknet Foundation
 requires_hermes: ">=0.23.1"
