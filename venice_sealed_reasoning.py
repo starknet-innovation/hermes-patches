@@ -1,7 +1,7 @@
 """Replay a Venice model's sealed reasoning byte for byte.
 
-Venice relays OpenAI reasoning models over Chat Completions and puts the signed
-reasoning items inline in ``reasoning_content``: ``__ENCRYPTED_REASONING__id=rs_...``
+WORKAROUND: Venice relays OpenAI reasoning models over Chat Completions and puts
+the signed reasoning items inline in ``reasoning_content``: ``__ENCRYPTED_REASONING__id=rs_...``
 and a ``gAAAA...`` ciphertext for one item, ``__ENCRYPTED_REASONING__v1:{...}`` for
 several. The provider verifies them when the message is replayed. From v0.23.2
 Hermes redacts reasoning where it stores the assistant message, the ciphertext
@@ -12,7 +12,13 @@ llm_execution middleware remembers each sealed item Venice returns (memory only,
 item id) and an llm_request middleware puts them back in the outgoing request only,
 never in saved history. A masked block it cannot restore whole (another process, a
 restart) is removed: Venice rejects a damaged block and accepts a missing one.
-The README says when it can be removed.
+Measured without it on v0.23.2 and v1.0.3: HTTP 400 on six of six and three of
+three tool turns (2026-12-13 and 2026-12-14). Recheck when llm_execution
+middleware, the response's ``reasoning_content`` or Venice's marker format changes.
+Request dumps are no oracle for this: from v1.0.3 Hermes redacts its
+HERMES_DUMP_REQUESTS files too.
+Remove when: #157091 is closed by a release whose fix covers the JSON envelope
+too, or no agent uses a model with sealed reasoning.
 """
 from collections import OrderedDict
 import logging

@@ -1,12 +1,16 @@
 """Deliver tool result screenshots to Venice models in a form they can see.
 
-Hermes's native vision puts screenshots inside tool-role messages. Venice's
-OpenAI-compatible endpoint accepts that (HTTP 200) but drops the image, and the
-OpenAI Chat Completions spec only allows text in tool messages. This llm_request
-middleware rewrites the outgoing request only (never saved history): image parts
-leave the tool messages and follow the turn's tool results in one user message,
-each labelled with the tool call it came from. Upstream: NousResearch/hermes-agent
-#47742 and PR #108954. The README says when it can be removed.
+WORKAROUND: Hermes's native vision puts screenshots inside tool-role messages.
+Venice's OpenAI-compatible endpoint accepts that (HTTP 200) but drops the image,
+and the OpenAI Chat Completions spec only allows text in tool messages. This
+llm_request middleware rewrites the outgoing request only (never saved history):
+image parts leave the tool messages and follow the turn's tool results in one user
+message, each labelled with the tool call it came from. Upstream:
+NousResearch/hermes-agent #47742 and PR #108954. Recheck when llm_request
+middleware or the shape of a tool result with images changes. Remove when: Hermes
+relocates tool result images for chat completions endpoints (PR #108954, or the
+#47742 fix reaching the `venice` provider), Venice's provider plugin does it, or
+Venice delivers images inside tool messages.
 """
 import logging
 from urllib.parse import urlparse
